@@ -17,7 +17,7 @@ export class AcsElement extends HTMLElement {
     }
 
     connectedCallback() {
-        if(!this.##initialized) {
+        if(!this.#initialized) {
             const tpl = AcsElement.#compile(this.constructor);
             this.shadowRoot.replaceChildren(tpl.content.cloneNode(true));
             this.render(this.shadowRoot);
