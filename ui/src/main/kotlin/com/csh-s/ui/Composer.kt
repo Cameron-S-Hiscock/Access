@@ -101,7 +101,7 @@ object Composer {
         builder.cefSettings.locale = "en-US"
         builder.cefSettings.let { }
         builder.cefSettings.remote_debugging_port = 9222
-        builder.cefSettings.root_cache_path = File(System.getProperty("user.home"), ".access/cef").absolutePath
+        builder.cefSettings.root_cache_path = File("cef-settings").absolutePath
         builder.addJcefArgs("--ignore-certificate-errors")
         builder.addJcefArgs("--remote-allow-origins=http://localhost:9222")
         builder.addJcefArgs("--disable-gpu-compositing")
