@@ -12,6 +12,6 @@ object Constants {
     )
     const val COMPANY: String = "Simultaneity"
 
-    const val WINDOW_WIDTH: Int = 1280
-    const val WINDOW_HEIGHT: Int = 800
+    const val DEFAULT_WINDOW_WIDTH: Int = 1280
+    const val DEFAULT_WINDOW_HEIGHT: Int = 800
 }

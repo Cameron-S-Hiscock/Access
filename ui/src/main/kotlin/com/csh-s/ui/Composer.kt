@@ -82,6 +82,8 @@ object Composer {
         }
     }
 
+    lateinit var url: String
+    val debugPort = 9222
     internal lateinit var assetServer: AssetServer
     internal lateinit var cefApp: CefApp
     internal lateinit var cefClient: CefClient
@@ -93,17 +95,17 @@ object Composer {
         assetServer.start()
         println("AssetServer listening on port ${assetServer.port}")
 
-        val url = "https://localhost:${assetServer.port}"
+        url = "https://localhost:${assetServer.port}"
 
         val builder = CefAppBuilder()
         builder.setInstallDir(File("jcef-bundle"))
         builder.cefSettings.windowless_rendering_enabled = false
         builder.cefSettings.locale = "en-US"
         builder.cefSettings.let { }
-        builder.cefSettings.remote_debugging_port = 9222
+        builder.cefSettings.remote_debugging_port = debugPort
         builder.cefSettings.root_cache_path = File("cef-settings").absolutePath
         builder.addJcefArgs("--ignore-certificate-errors")
-        builder.addJcefArgs("--remote-allow-origins=http://localhost:9222")
+        builder.addJcefArgs("--remote-allow-origins=http://localhost:${debugPort}")
         builder.addJcefArgs("--disable-gpu-compositing")
 
         cefApp = builder.build()

@@ -33,6 +33,7 @@ kls_database.db
 .settings/
 
 jcef-bundle/
+cef-settings/
 
 .DS_Store
 

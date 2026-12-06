@@ -13,7 +13,7 @@ import com.csh_s.ui.Composer
 class MainWindow(): JFrame("Access") {
     init {
         defaultCloseOperation = EXIT_ON_CLOSE
-        setSize(Constants.WINDOW_WIDTH, Constants.WINDOW_HEIGHT)
+        setSize(Constants.DEFAULT_WINDOW_WIDTH, Constants.DEFAULT_WINDOW_HEIGHT)
         layout = BorderLayout()
 
         add(Composer.browser.uiComponent, BorderLayout.CENTER)
