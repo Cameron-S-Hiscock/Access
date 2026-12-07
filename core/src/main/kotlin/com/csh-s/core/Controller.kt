@@ -10,6 +10,7 @@ import com.csh_s.core.bridge.BridgeRepository
 import com.csh_s.core.iostream.message.Message
 import kotlinx.coroutines.*
 import com.csh_s.systems.NetworkBridge
+import kotlin.system.exitProcess
 
 object Controller {
     val id: UUID = Id.genId(this)
@@ -65,5 +66,9 @@ object Controller {
         serviceScope.launch {
             processMessages()
         }
+    }
+
+    fun shutdown() {
+        exitProcess(0)
     }
 }

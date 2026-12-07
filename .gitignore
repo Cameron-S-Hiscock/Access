@@ -21,9 +21,7 @@ target/
 .vscode/
 
 # Ignore notes
-AI.md
-PLAN.md
-NOTES.md
+notes/
 
 # Ignore LLVM config
 llvm-access/

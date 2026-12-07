@@ -7,7 +7,6 @@ import java.util.UUID
 import com.csh_s.core.ProcessWorker
 import java.util.concurrent.LinkedBlockingDeque
 import com.csh_s.core.iostream.task.Task
-import com.csh_s.ui.AssetServer
 import me.friwi.jcefmaven.CefAppBuilder
 import org.cef.CefApp
 import org.cef.CefClient
@@ -25,6 +24,8 @@ import kotlinx.coroutines.*
 import com.csh_s.core.bridge.BridgeRepository
 import com.csh_s.systems.NetworkBridge
 import java.io.File
+import javax.swing.SwingUtilities
+import com.csh_s.core.Controller
 
 object Composer {
     val id: UUID = Id.genId(this)
@@ -41,6 +42,15 @@ object Composer {
     private val UIMessageCache = LinkedBlockingDeque<Message>()
     private val UINetworkServer = NetworkBridge.newServer("[::1]")
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    val debugPort = 9222
+    internal var assetServer = AssetServer()
+    val url = "https://localhost:${assetServer.port}"
+    internal lateinit var cefApp: CefApp
+    internal lateinit var cefClient: CefClient
+    internal lateinit var browser: CefBrowser
+    internal lateinit var messageRouter: MessageRouter
+    internal lateinit var window: MainWindow
 
     suspend fun processMessages() {
         val bridge = BridgeRepository.bridges["UICoreBridge"]
@@ -80,22 +90,12 @@ object Composer {
         serviceScope.launch {
             processMessages()
         }
+
+        initUI()
     }
 
-    lateinit var url: String
-    val debugPort = 9222
-    internal lateinit var assetServer: AssetServer
-    internal lateinit var cefApp: CefApp
-    internal lateinit var cefClient: CefClient
-    internal lateinit var browser: CefBrowser
-    internal lateinit var messageRouter: MessageRouter
-
-    fun initUI() {
-        assetServer = AssetServer()
+    private fun initUI() {
         assetServer.start()
-        println("AssetServer listening on port ${assetServer.port}")
-
-        url = "https://localhost:${assetServer.port}"
 
         val builder = CefAppBuilder()
         builder.setInstallDir(File("jcef-bundle"))
@@ -112,6 +112,7 @@ object Composer {
         cefClient = cefApp.createClient()
         messageRouter = MessageRouter(Constants.APP_ID)
 
+        println("AssetServer listening on port ${assetServer.port}")
         println("Loading browser URL: $url")
         browser = cefClient.createBrowser(
             url,
@@ -120,10 +121,16 @@ object Composer {
         )
 
         cefClient.addMessageRouter(messageRouter.instance)
+        SwingUtilities.invokeLater {
+            val window = MainWindow()
+            window.isVisible = true
+        }
     }
 
     fun shutdown() {
         cefClient.dispose()
         cefApp.dispose()
+
+        Controller.shutdown()
     }
 }

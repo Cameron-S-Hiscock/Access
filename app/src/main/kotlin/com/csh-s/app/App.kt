@@ -9,7 +9,6 @@ import com.csh_s.ui.Composer
 import com.csh_s.ui.MainWindow
 import com.csh_s.systems.SystemsBridge
 import com.csh_s.systems.NetworkBridge
-import javax.swing.SwingUtilities
 import java.io.File
 import kotlinx.coroutines.*
 
@@ -21,10 +20,4 @@ suspend fun main(args: Array<String>) {
     UICoreBridge.init()
     Controller.init()
     Composer.init()
-
-    Composer.initUI()
-    SwingUtilities.invokeLater {
-        val window = MainWindow()
-        window.isVisible = true
-    }
 }

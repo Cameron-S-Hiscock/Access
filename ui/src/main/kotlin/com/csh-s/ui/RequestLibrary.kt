@@ -28,7 +28,7 @@ class RequestLibrary() {
             } catch(e: Exception) {
                 0
             }
-            exitProcess(exitCode)
+            Composer.shutdown()
         }
         requests["restart-app"] = { _ -> /* restart */}
         requests["load-app"] = { args ->
