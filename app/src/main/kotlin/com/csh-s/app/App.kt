@@ -8,13 +8,11 @@ import com.csh_s.core.Controller
 import com.csh_s.ui.Composer
 import com.csh_s.ui.MainWindow
 import com.csh_s.systems.SystemsBridge
-import com.csh_s.systems.NetworkBridge
+
 import java.io.File
 import kotlinx.coroutines.*
 
-suspend fun main(args: Array<String>) {
-    val appNetworkServer = NetworkBridge.newServer("[::1]")
-
+suspend fun main() {
     println("Main Thread: ${Thread.currentThread().name}")
 
     UICoreBridge.init()

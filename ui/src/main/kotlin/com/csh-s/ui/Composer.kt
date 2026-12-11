@@ -5,9 +5,19 @@ import com.csh_s.utils.Id
 import java.util.UUID
 
 import com.csh_s.core.ProcessWorker
-import java.util.concurrent.LinkedBlockingDeque
 import com.csh_s.core.iostream.task.Task
+import com.csh_s.core.iostream.message.Message
+import com.csh_s.core.Controller
+import com.csh_s.core.bridge.BridgeRepository
+
+import java.util.concurrent.LinkedBlockingDeque
+import kotlin.system.exitProcess
+import kotlinx.coroutines.*
+import java.io.File
+import javax.swing.SwingUtilities
+
 import me.friwi.jcefmaven.CefAppBuilder
+
 import org.cef.CefApp
 import org.cef.CefClient
 import org.cef.browser.CefBrowser
@@ -15,17 +25,8 @@ import org.cef.browser.CefMessageRouter
 import org.cef.handler.CefMessageRouterHandlerAdapter
 import org.cef.callback.CefQueryCallback
 import org.cef.browser.CefFrame
-import kotlin.system.exitProcess
-import com.csh_s.ui.MessageRouter
 import org.cef.handler.CefLoadHandler
 import org.cef.handler.CefLoadHandlerAdapter
-import com.csh_s.core.iostream.message.Message
-import kotlinx.coroutines.*
-import com.csh_s.core.bridge.BridgeRepository
-import com.csh_s.systems.NetworkBridge
-import java.io.File
-import javax.swing.SwingUtilities
-import com.csh_s.core.Controller
 
 object Composer {
     val id: UUID = Id.genId(this)
@@ -40,7 +41,6 @@ object Composer {
         host = id,
     )
     private val UIMessageCache = LinkedBlockingDeque<Message>()
-    private val UINetworkServer = NetworkBridge.newServer("[::1]")
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     val debugPort = 9222
@@ -112,7 +112,6 @@ object Composer {
         cefClient = cefApp.createClient()
         messageRouter = MessageRouter(Constants.APP_ID)
 
-        println("AssetServer listening on port ${assetServer.port}")
         println("Loading browser URL: $url")
         browser = cefClient.createBrowser(
             url,
@@ -121,6 +120,11 @@ object Composer {
         )
 
         cefClient.addMessageRouter(messageRouter.instance)
+
+        compose()
+    }
+
+    fun compose() {
         SwingUtilities.invokeLater {
             val window = MainWindow()
             window.isVisible = true

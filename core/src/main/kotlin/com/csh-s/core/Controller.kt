@@ -3,13 +3,13 @@ package com.csh_s.core
 import com.csh_s.utils.Id
 import java.util.UUID
 
-import java.util.concurrent.LinkedBlockingDeque
 import com.csh_s.core.ProcessWorker
 import com.csh_s.core.iostream.task.TaskFactory
 import com.csh_s.core.bridge.BridgeRepository
 import com.csh_s.core.iostream.message.Message
+
+import java.util.concurrent.LinkedBlockingDeque
 import kotlinx.coroutines.*
-import com.csh_s.systems.NetworkBridge
 import kotlin.system.exitProcess
 
 object Controller {
@@ -25,7 +25,6 @@ object Controller {
         host = id,
     )
     private val CoreMessageCache = LinkedBlockingDeque<Message>()
-    private val CoreNetworkBridge = NetworkBridge.newServer("[::1]")
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     suspend fun processMessages() {
