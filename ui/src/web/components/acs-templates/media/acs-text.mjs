@@ -1,7 +1,7 @@
 import { AcsElement } from "../acs-element.mjs";
 
 export class AcsText extends AcsElement {
-    let type = "p";
+    #type = "p";
     static template = `
         <style></style>
         <p><slot></slot></p>
@@ -9,51 +9,50 @@ export class AcsText extends AcsElement {
 
     constructor(constructorType = "p") {
         super();
-        type = constructorType;
-        switch(type) {
+        this.#type = constructorType;
+        switch(this.#type) {
             case "h1":
-                template = `
+                this.template = `
                     <style></style>
                     <h1><slot></slot></h1>
                 `;
             case "h2":
-                template = `
+                this.template = `
                     <style></style>
                     <h2><slot></slot></h2>
                 `;
             case "h3":
-                template = `
+                this.template = `
                     <style></style>
                     <h1><slot></slot></h3>
                 `;
             case "h4":
-                template = `
+                this.template = `
                     <style></style>
                     <h4><slot></slot></h4>
                 `;
             case "h5":
-                template = `
+                this.template = `
                     <style></style>
                     <h5><slot></slot></h5>
                 `;
             case "h6":
-                template = `
+                this.template = `
                     <style></style>
                     <h6><slot></slot></h6>
                 `;
             default:
-                template = `
+                this.template = `
                     <style></style>
                     <p><slot></slot></p>
                 `;
         }
-        console.log(type);
     }
 
     #text;
 
     render(root) {
-        switch(type) {
+        switch(this.#type) {
             case "h1":
                 this.#text = root.querySelector("h1");
             case "h2":
@@ -71,5 +70,5 @@ export class AcsText extends AcsElement {
         }
     }
 }
-customElements.define("acs-text", AcsText);
+//customElements.define("acs-text", AcsText);
 
