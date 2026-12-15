@@ -1,8 +1,6 @@
 package com.csh_s.core
 
 import com.csh_s.utils.Id
-import java.util.UUID
-
 import com.csh_s.core.workers.Worker
 import com.csh_s.core.registry.RegistryWorker
 import com.csh_s.core.iostream.task.TaskFactory
@@ -14,10 +12,12 @@ import com.csh_s.core.iostream.message.MessageFactory
 import com.csh_s.core.iostream.task.Task
 import com.csh_s.core.iostream.task.TaskPriority
 import com.csh_s.core.iostream.task.TaskPriority.*
+import com.csh_s.core.RSEQueue
+
+import java.util.UUID
 import java.util.concurrent.LinkedBlockingDeque
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.CopyOnWriteArrayList
-import com.csh_s.core.RSEQueue
 
 class ProcessWorker(
     val name: String = "ProcessWorker",

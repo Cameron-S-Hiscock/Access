@@ -2,18 +2,17 @@ package com.csh_s.ui
 
 import com.csh_s.utils.Constants
 import com.csh_s.utils.Id
-import java.util.UUID
-
 import com.csh_s.core.ProcessWorker
 import com.csh_s.core.iostream.task.Task
 import com.csh_s.core.iostream.message.Message
 import com.csh_s.core.Controller
 import com.csh_s.core.bridge.BridgeRepository
 
+import java.util.UUID
 import java.util.concurrent.LinkedBlockingDeque
-import kotlinx.coroutines.*
 import java.io.File
 import javax.swing.SwingUtilities
+import kotlinx.coroutines.*
 
 import me.friwi.jcefmaven.CefAppBuilder
 
@@ -42,9 +41,9 @@ object Composer {
     private val UIMessageCache = LinkedBlockingDeque<Message>()
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    val debugPort = 9222
+    internal val debugPort = 9222
     internal var assetServer = AssetServer()
-    val url = "https://localhost:${assetServer.port}"
+    internal val url = "https://localhost:${assetServer.port}"
     internal lateinit var cefApp: CefApp
     internal lateinit var cefClient: CefClient
     internal lateinit var browser: CefBrowser
@@ -120,7 +119,6 @@ object Composer {
 
         cefClient.addMessageRouter(messageRouter.instance)
 
-        compose()
     }
 
     fun compose() {
@@ -137,3 +135,4 @@ object Composer {
         Controller.shutdown()
     }
 }
+
